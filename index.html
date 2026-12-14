@@ -247,8 +247,20 @@
       return weight * karatPrice(state.karat);
     }
 
-    function offerLine(melt) {
-      return "Offer " + money(melt * 1.15) + ", Melt " + money(melt);
+    function takePrice(melt) {
+      return melt * 1.15;
+    }
+
+    function haggleOpen(melt, tag) {
+      var take = takePrice(melt);
+      var open = take - (tag - take) / 3;
+      if (open < melt) open = melt;
+      return open;
+    }
+
+    function offerLine(melt, weight) {
+      var offer = takePrice(melt);
+      return "Offer " + money(offer) + ", " + money(offer / weight) + "/g, Melt " + money(melt);
     }
 
     function verdict() {
@@ -257,7 +269,7 @@
       if (!perGram24() || !(weight > 0)) return "";
       var melt = meltValue(weight);
       if (!(melt > 0)) return "";
-      if (!(tag > 0)) return offerLine(melt);
+      if (!(tag > 0)) return offerLine(melt, weight);
       var perGram = tag / weight;
       var markup = tag - melt;
       var pct = (markup / melt) * 100;
@@ -266,7 +278,10 @@
       if (score < 1) score = 1;
       var label = score >= 7 ? "Great Deal" : score >= 5 ? "Fair Price" : "Retail";
       var line = score + ": Price " + money(perGram) + ", Markup " + money(markup) + ", " + percent(pct) + ", " + label;
-      if (label === "Retail") line += " Haggle " + money(melt * 1.15);
+      if (label === "Retail") {
+        var open = haggleOpen(melt, tag);
+        line += " Haggle " + money(open) + ", " + money(open / weight) + "/g, Offer " + money(takePrice(melt));
+      }
       return line;
     }
 

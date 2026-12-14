@@ -1,4 +1,4 @@
-var CACHE = "calc-5";
+var CACHE = "calc-6";
 var ASSETS = [
   "./",
   "./index.html",

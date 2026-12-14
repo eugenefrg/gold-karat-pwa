@@ -27,4 +27,4 @@ If the site is a project URL with a subpath, the relative `./` paths in the mani
 
 The first online visit stores the rate. After that the page opens with that rate when the phone has no signal. The ↻ control tries a new fetch. Tap the 24 figure to type a rate when both fetches fail. A later successful fetch replaces the typed rate.
 
-The service worker caches the page shell only. Price requests are not stored in that cache. They are stored in `localStorage` on the page. After you change the page, bump the `calc-2` name in `sw.js` so an installed phone picks up the new shell.
+The service worker caches the page shell only. Price requests are not stored in that cache. They are stored in `localStorage` on the page. After you change the page, bump the `calc-5` name in `sw.js` so an installed phone picks up the new shell.
